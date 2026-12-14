@@ -1,0 +1,1806 @@
+{
+ "fecha": "2026-12-13T00:07:45-0400",
+ "total": 110,
+ "aprobados": 110,
+ "fallidos": 0,
+ "casos": [
+  {
+   "id": "CP-001",
+   "rf": "RF-01",
+   "cu": "CU-01",
+   "tec": "PE",
+   "obj": "Registrar producto con datos válidos (clase válida)",
+   "pre": "BD con productos de prueba",
+   "ent": "codigo=NUEVO-1, nombre=Tijera, stock=8, mínimo=3, precio=12.50, categoría=Papelería",
+   "esp": "Producto registrado; stock 8; movimiento inicial de ENTRADA",
+   "met": [
+    "MET-05",
+    "MET-03",
+    "MET-23"
+   ],
+   "obtenido": "HTTP 200; stock=8; movimiento inicial=['ENTRADA:8']",
+   "estado": "APROBADO"
+  },
+  {
+   "id": "CP-002",
+   "rf": "RF-01",
+   "cu": "CU-01",
+   "tec": "PE",
+   "obj": "Rechazar código vacío (clase inválida)",
+   "pre": "—",
+   "ent": "codigo=''",
+   "esp": "Rechazo con mensaje de código; no se inserta",
+   "met": [
+    "MET-05",
+    "MET-03",
+    "MET-23"
+   ],
+   "obtenido": "HTTP 200; El código es obligatorio (máx. 30; letras, números, punto, guion).",
+   "estado": "APROBADO"
+  },
+  {
+   "id": "CP-003",
+   "rf": "RF-01",
+   "cu": "CU-01",
+   "tec": "PE",
+   "obj": "Rechazar código con caracteres no permitidos",
+   "pre": "—",
+   "ent": "codigo='AB 12$'",
+   "esp": "Rechazo; no se inserta",
+   "met": [
+    "MET-05",
+    "MET-03",
+    "MET-23"
+   ],
+   "obtenido": "HTTP 200; El código es obligatorio (máx. 30; letras, números, punto, guion).",
+   "estado": "APROBADO"
+  },
+  {
+   "id": "CP-004",
+   "rf": "RF-01",
+   "cu": "CU-01",
+   "tec": "PE",
+   "obj": "Rechazar código duplicado (sin distinguir mayúsculas)",
+   "pre": "Existe BN-001",
+   "ent": "codigo='bn-001'",
+   "esp": "Rechazo 'Ya existe un producto con ese código'; sigue habiendo un solo BN-001",
+   "met": [
+    "MET-05",
+    "MET-03",
+    "MET-23"
+   ],
+   "obtenido": "HTTP 200; Ya existe un producto con ese código.",
+   "estado": "APROBADO"
+  },
+  {
+   "id": "CP-005",
+   "rf": "RF-01",
+   "cu": "CU-01",
+   "tec": "PE",
+   "obj": "Rechazar nombre vacío",
+   "pre": "—",
+   "ent": "nombre='   '",
+   "esp": "Rechazo con mensaje de nombre",
+   "met": [
+    "MET-05",
+    "MET-03",
+    "MET-23"
+   ],
+   "obtenido": "HTTP 200; El nombre es obligatorio (máx. 120 caracteres).",
+   "estado": "APROBADO"
+  },
+  {
+   "id": "CP-006",
+   "rf": "RF-01",
+   "cu": "CU-01",
+   "tec": "PE",
+   "obj": "Rechazar stock inicial negativo",
+   "pre": "—",
+   "ent": "stock=-4",
+   "esp": "Rechazo",
+   "met": [
+    "MET-05",
+    "MET-03",
+    "MET-23"
+   ],
+   "obtenido": "HTTP 200; El stock inicial debe ser un entero entre 0 y 10000000.",
+   "estado": "APROBADO"
+  },
+  {
+   "id": "CP-007",
+   "rf": "RF-01",
+   "cu": "CU-01",
+   "tec": "PE",
+   "obj": "Rechazar stock inicial decimal o no numérico",
+   "pre": "—",
+   "ent": "stock=2.5 y stock=abc",
+   "esp": "Rechazo en ambos",
+   "met": [
+    "MET-05",
+    "MET-03",
+    "MET-23"
+   ],
+   "obtenido": "ambos rechazados con mensaje de stock inicial",
+   "estado": "APROBADO"
+  },
+  {
+   "id": "CP-008",
+   "rf": "RF-01",
+   "cu": "CU-01",
+   "tec": "PE",
+   "obj": "Rechazar stock mínimo vacío o negativo",
+   "pre": "—",
+   "ent": "stock_minimo='' y stock_minimo=-2",
+   "esp": "Rechazo en ambos",
+   "met": [
+    "MET-05",
+    "MET-03",
+    "MET-23"
+   ],
+   "obtenido": "ambos rechazados con mensaje de stock mínimo",
+   "estado": "APROBADO"
+  },
+  {
+   "id": "CP-009",
+   "rf": "RF-01",
+   "cu": "CU-01",
+   "tec": "PE",
+   "obj": "Rechazar precio negativo o con 3 decimales",
+   "pre": "—",
+   "ent": "precio=-1 y precio=1.234",
+   "esp": "Rechazo en ambos",
+   "met": [
+    "MET-05",
+    "MET-03",
+    "MET-23"
+   ],
+   "obtenido": "ambos rechazados con mensaje de precio",
+   "estado": "APROBADO"
+  },
+  {
+   "id": "CP-010",
+   "rf": "RF-01",
+   "cu": "CU-01",
+   "tec": "VL",
+   "obj": "Código de longitud máxima (30) aceptado",
+   "pre": "—",
+   "ent": "codigo de 30 caracteres",
+   "esp": "Registrado",
+   "met": [
+    "MET-05",
+    "MET-03",
+    "MET-23"
+   ],
+   "obtenido": "HTTP 200; stock=5",
+   "estado": "APROBADO"
+  },
+  {
+   "id": "CP-011",
+   "rf": "RF-01",
+   "cu": "CU-01",
+   "tec": "VL",
+   "obj": "Código de 31 caracteres rechazado",
+   "pre": "—",
+   "ent": "codigo de 31 caracteres",
+   "esp": "Rechazo",
+   "met": [
+    "MET-05",
+    "MET-03",
+    "MET-23"
+   ],
+   "obtenido": "HTTP 200; El código es obligatorio (máx. 30; letras, números, punto, guion).",
+   "estado": "APROBADO"
+  },
+  {
+   "id": "CP-012",
+   "rf": "RF-01",
+   "cu": "CU-01",
+   "tec": "VL",
+   "obj": "Stock inicial = 0 (límite inferior) aceptado y sin movimiento",
+   "pre": "—",
+   "ent": "stock=0",
+   "esp": "Registrado; ningún movimiento inicial",
+   "met": [
+    "MET-05",
+    "MET-03",
+    "MET-23"
+   ],
+   "obtenido": "HTTP 200; stock=0; movimientos nuevos=0",
+   "estado": "APROBADO"
+  },
+  {
+   "id": "CP-013",
+   "rf": "RF-01",
+   "cu": "CU-01",
+   "tec": "VL",
+   "obj": "Stock inicial = 10 000 000 (límite superior) aceptado",
+   "pre": "—",
+   "ent": "stock=10000000",
+   "esp": "Registrado",
+   "met": [
+    "MET-05",
+    "MET-03",
+    "MET-23"
+   ],
+   "obtenido": "HTTP 200; stock=10000000",
+   "estado": "APROBADO"
+  },
+  {
+   "id": "CP-014",
+   "rf": "RF-01",
+   "cu": "CU-01",
+   "tec": "VL",
+   "obj": "Stock inicial = 10 000 001 rechazado",
+   "pre": "—",
+   "ent": "stock=10000001",
+   "esp": "Rechazo",
+   "met": [
+    "MET-05",
+    "MET-03",
+    "MET-23"
+   ],
+   "obtenido": "HTTP 200; El stock inicial debe ser un entero entre 0 y 10000000.",
+   "estado": "APROBADO"
+  },
+  {
+   "id": "CP-015",
+   "rf": "RF-01",
+   "cu": "CU-01",
+   "tec": "VL",
+   "obj": "Stock mínimo = 0 (límite inferior) aceptado",
+   "pre": "—",
+   "ent": "stock_minimo=0",
+   "esp": "Registrado",
+   "met": [
+    "MET-05",
+    "MET-03",
+    "MET-23"
+   ],
+   "obtenido": "HTTP 200",
+   "estado": "APROBADO"
+  },
+  {
+   "id": "CP-016",
+   "rf": "RF-01",
+   "cu": "CU-01",
+   "tec": "TD",
+   "obj": "Tabla de decisión de registro R1: datos válidos + código nuevo → registrar",
+   "pre": "—",
+   "ent": "C1 datos válidos=S, C2 código único=S",
+   "esp": "Producto registrado",
+   "met": [
+    "MET-05",
+    "MET-03",
+    "MET-23"
+   ],
+   "obtenido": "registrado",
+   "estado": "APROBADO"
+  },
+  {
+   "id": "CP-017",
+   "rf": "RF-01",
+   "cu": "CU-01",
+   "tec": "TD",
+   "obj": "Tabla de decisión de registro R2: datos válidos + código duplicado → rechazar",
+   "pre": "Existe BN-002",
+   "ent": "C1=S, C2=N",
+   "esp": "Rechazo por duplicado",
+   "met": [
+    "MET-05",
+    "MET-03",
+    "MET-23"
+   ],
+   "obtenido": "Ya existe un producto con ese código.",
+   "estado": "APROBADO"
+  },
+  {
+   "id": "CP-018",
+   "rf": "RF-01",
+   "cu": "CU-01",
+   "tec": "TD",
+   "obj": "Tabla de decisión de registro R3: datos inválidos + código nuevo → rechazar",
+   "pre": "—",
+   "ent": "C1=N, C2=S",
+   "esp": "Rechazo por validación",
+   "met": [
+    "MET-05",
+    "MET-03",
+    "MET-23"
+   ],
+   "obtenido": "El nombre es obligatorio (máx. 120 caracteres).",
+   "estado": "APROBADO"
+  },
+  {
+   "id": "CP-019",
+   "rf": "RF-01",
+   "cu": "CU-01",
+   "tec": "TD",
+   "obj": "Tabla de decisión de registro R4: datos inválidos + código duplicado → rechazar",
+   "pre": "Existe BN-003",
+   "ent": "C1=N, C2=N",
+   "esp": "Rechazo (sin alterar el existente)",
+   "met": [
+    "MET-05",
+    "MET-03",
+    "MET-23"
+   ],
+   "obtenido": "El nombre es obligatorio (máx. 120 caracteres).",
+   "estado": "APROBADO"
+  },
+  {
+   "id": "CP-020",
+   "rf": "RF-02",
+   "cu": "CU-03",
+   "tec": "PE",
+   "obj": "Entrada válida incrementa el stock",
+   "pre": "BN-001 stock 10",
+   "ent": "ENTRADA, cantidad=5",
+   "esp": "stock 15",
+   "met": [
+    "MET-11",
+    "MET-01",
+    "MET-04"
+   ],
+   "obtenido": "HTTP 200; stock=15",
+   "estado": "APROBADO"
+  },
+  {
+   "id": "CP-021",
+   "rf": "RF-02",
+   "cu": "CU-04",
+   "tec": "PE",
+   "obj": "Salida válida decrementa el stock",
+   "pre": "BN-001 stock 10",
+   "ent": "SALIDA, cantidad=4",
+   "esp": "stock 6",
+   "met": [
+    "MET-11",
+    "MET-01",
+    "MET-04"
+   ],
+   "obtenido": "HTTP 200; stock=6",
+   "estado": "APROBADO"
+  },
+  {
+   "id": "CP-022",
+   "rf": "RF-02",
+   "cu": "CU-04",
+   "tec": "VL",
+   "obj": "Salida igual al stock deja stock = 0",
+   "pre": "BN-001 stock 10",
+   "ent": "SALIDA, cantidad=10",
+   "esp": "stock 0 (AGOTADO)",
+   "met": [
+    "MET-11",
+    "MET-01",
+    "MET-04"
+   ],
+   "obtenido": "stock=0",
+   "estado": "APROBADO"
+  },
+  {
+   "id": "CP-023",
+   "rf": "RF-02",
+   "cu": "CU-04",
+   "tec": "VL",
+   "obj": "Salida de stock+1 se rechaza (no stock negativo)",
+   "pre": "BN-001 stock 10",
+   "ent": "SALIDA, cantidad=11",
+   "esp": "Rechazo 'Stock insuficiente'; stock 10; sin movimiento nuevo",
+   "met": [
+    "MET-11",
+    "MET-01",
+    "MET-04"
+   ],
+   "obtenido": "HTTP 200; Stock insuficiente para la salida solicitada.; stock=10",
+   "estado": "APROBADO"
+  },
+  {
+   "id": "CP-024",
+   "rf": "RF-02",
+   "cu": "CU-03",
+   "tec": "VL",
+   "obj": "Cantidad 0 rechazada (límite inferior inválido)",
+   "pre": "—",
+   "ent": "cantidad=0",
+   "esp": "Rechazo",
+   "met": [
+    "MET-11",
+    "MET-01",
+    "MET-04"
+   ],
+   "obtenido": "La cantidad debe ser un entero entre 1 y 1000000.",
+   "estado": "APROBADO"
+  },
+  {
+   "id": "CP-025",
+   "rf": "RF-02",
+   "cu": "CU-03",
+   "tec": "PE",
+   "obj": "Cantidad negativa rechazada",
+   "pre": "—",
+   "ent": "cantidad=-1",
+   "esp": "Rechazo",
+   "met": [
+    "MET-11",
+    "MET-01",
+    "MET-04"
+   ],
+   "obtenido": "La cantidad debe ser un entero entre 1 y 1000000.",
+   "estado": "APROBADO"
+  },
+  {
+   "id": "CP-026",
+   "rf": "RF-02",
+   "cu": "CU-03",
+   "tec": "PE",
+   "obj": "Cantidad decimal o texto rechazada",
+   "pre": "—",
+   "ent": "cantidad=1.5 y cantidad=abc",
+   "esp": "Rechazo en ambos",
+   "met": [
+    "MET-11",
+    "MET-01",
+    "MET-04"
+   ],
+   "obtenido": "ambos rechazados",
+   "estado": "APROBADO"
+  },
+  {
+   "id": "CP-027",
+   "rf": "RF-02",
+   "cu": "CU-03",
+   "tec": "VL",
+   "obj": "Cantidad = 1 (mínimo válido) aceptada",
+   "pre": "BN-001 stock 10",
+   "ent": "ENTRADA, cantidad=1",
+   "esp": "stock 11",
+   "met": [
+    "MET-11",
+    "MET-01",
+    "MET-04"
+   ],
+   "obtenido": "stock=11",
+   "estado": "APROBADO"
+  },
+  {
+   "id": "CP-028",
+   "rf": "RF-02",
+   "cu": "CU-03",
+   "tec": "VL",
+   "obj": "Cantidad = 1 000 000 (máximo por movimiento) aceptada",
+   "pre": "BN-001 stock 10",
+   "ent": "ENTRADA, cantidad=1000000",
+   "esp": "stock 1 000 010",
+   "met": [
+    "MET-11",
+    "MET-01",
+    "MET-04"
+   ],
+   "obtenido": "stock=1000010",
+   "estado": "APROBADO"
+  },
+  {
+   "id": "CP-029",
+   "rf": "RF-02",
+   "cu": "CU-03",
+   "tec": "VL",
+   "obj": "Cantidad = 1 000 001 rechazada",
+   "pre": "—",
+   "ent": "cantidad=1000001",
+   "esp": "Rechazo",
+   "met": [
+    "MET-11",
+    "MET-01",
+    "MET-04"
+   ],
+   "obtenido": "La cantidad debe ser un entero entre 1 y 1000000.",
+   "estado": "APROBADO"
+  },
+  {
+   "id": "CP-030",
+   "rf": "RF-02",
+   "cu": "CU-03",
+   "tec": "PE",
+   "obj": "Movimiento sobre producto inexistente",
+   "pre": "—",
+   "ent": "id_producto=99999",
+   "esp": "Rechazo con mensaje 'Producto no encontrado' en el formulario; sin movimiento",
+   "met": [
+    "MET-11",
+    "MET-01",
+    "MET-04"
+   ],
+   "obtenido": "HTTP 200; Producto no encontrado.",
+   "estado": "APROBADO"
+  },
+  {
+   "id": "CP-031",
+   "rf": "RF-02",
+   "cu": "CU-03",
+   "tec": "VL",
+   "obj": "Entrada que supera el stock máximo (10 000 000) rechazada",
+   "pre": "BN-005 puesto en 9 999 999 por SQL",
+   "ent": "ENTRADA, cantidad=2",
+   "esp": "Rechazo 'excede el stock máximo'",
+   "met": [
+    "MET-11",
+    "MET-01",
+    "MET-04"
+   ],
+   "obtenido": "La entrada excede el stock máximo permitido (10000000).",
+   "estado": "APROBADO"
+  },
+  {
+   "id": "CP-032",
+   "rf": "RF-02",
+   "cu": "CU-03",
+   "tec": "VL",
+   "obj": "Entrada que llega exactamente al máximo aceptada",
+   "pre": "BN-005 en 9 999 999",
+   "ent": "ENTRADA, cantidad=1",
+   "esp": "stock 10 000 000",
+   "met": [
+    "MET-11",
+    "MET-01",
+    "MET-04"
+   ],
+   "obtenido": "stock=10000000",
+   "estado": "APROBADO"
+  },
+  {
+   "id": "CP-033",
+   "rf": "RF-02",
+   "cu": "CU-03",
+   "tec": "PE",
+   "obj": "Tipo de movimiento inválido rechazado",
+   "pre": "—",
+   "ent": "tipo=AJUSTE",
+   "esp": "Rechazo",
+   "met": [
+    "MET-11",
+    "MET-01",
+    "MET-04"
+   ],
+   "obtenido": "El tipo debe ser ENTRADA o SALIDA.",
+   "estado": "APROBADO"
+  },
+  {
+   "id": "CP-034",
+   "rf": "RF-02",
+   "cu": "CU-03",
+   "tec": "SIS",
+   "obj": "Cada movimiento exitoso queda en el historial con stock anterior y resultante",
+   "pre": "BN-001 stock 10",
+   "ent": "ENTRADA 5 con motivo 'compra'",
+   "esp": "1 fila nueva: ENTRADA, 5, 10→15, 'compra'",
+   "met": [
+    "MET-11",
+    "MET-01",
+    "MET-04"
+   ],
+   "obtenido": "última fila=['ENTRADA,5,10,15,compra']",
+   "estado": "APROBADO"
+  },
+  {
+   "id": "CP-035",
+   "rf": "RF-02",
+   "cu": "CU-04",
+   "tec": "TD",
+   "obj": "Tabla de decisión salida R1: cantidad válida y ≤ stock → ejecutar",
+   "pre": "BN-001 stock 10",
+   "ent": "C1 cantidad válida=S, C2 ≤ stock=S",
+   "esp": "Stock actualizado + movimiento",
+   "met": [
+    "MET-11",
+    "MET-01",
+    "MET-04"
+   ],
+   "obtenido": "stock=7; mov+1",
+   "estado": "APROBADO"
+  },
+  {
+   "id": "CP-036",
+   "rf": "RF-02",
+   "cu": "CU-04",
+   "tec": "TD",
+   "obj": "Tabla de decisión salida R2: cantidad válida pero > stock → rechazar",
+   "pre": "BN-001 stock 10",
+   "ent": "C1=S, C2=N",
+   "esp": "Sin cambios",
+   "met": [
+    "MET-11",
+    "MET-01",
+    "MET-04"
+   ],
+   "obtenido": "sin cambios",
+   "estado": "APROBADO"
+  },
+  {
+   "id": "CP-037",
+   "rf": "RF-02",
+   "cu": "CU-04",
+   "tec": "TD",
+   "obj": "Tabla de decisión salida R3: cantidad inválida (≤0) → rechazar",
+   "pre": "BN-001 stock 10",
+   "ent": "C1=N",
+   "esp": "Sin cambios",
+   "met": [
+    "MET-11",
+    "MET-01",
+    "MET-04"
+   ],
+   "obtenido": "sin cambios",
+   "estado": "APROBADO"
+  },
+  {
+   "id": "CP-038",
+   "rf": "RF-02",
+   "cu": "CU-04",
+   "tec": "TD",
+   "obj": "Tabla de decisión salida R4: producto sin stock → rechazar",
+   "pre": "BN-003 stock 0",
+   "ent": "SALIDA 1",
+   "esp": "Rechazo 'Stock insuficiente'",
+   "met": [
+    "MET-11",
+    "MET-01",
+    "MET-04"
+   ],
+   "obtenido": "Stock insuficiente para la salida solicitada.",
+   "estado": "APROBADO"
+  },
+  {
+   "id": "CP-039",
+   "rf": "RF-02",
+   "cu": "CU-04",
+   "tec": "SIS",
+   "obj": "Secuencia de salidas agota el stock sin llegar a negativo",
+   "pre": "BN-004 stock 3",
+   "ent": "SALIDA 1 ×3, luego SALIDA 1",
+   "esp": "Stock 3→2→1→0 y el cuarto intento se rechaza",
+   "met": [
+    "MET-11",
+    "MET-01",
+    "MET-04"
+   ],
+   "obtenido": "stock final=0",
+   "estado": "APROBADO"
+  },
+  {
+   "id": "CP-040",
+   "rf": "RF-03",
+   "cu": "CU-05",
+   "tec": "PE",
+   "obj": "Listar existencias sin filtros",
+   "pre": "5 productos de prueba",
+   "ent": "GET /productos",
+   "esp": "Se muestran los 5 productos con su stock",
+   "met": [
+    "MET-08",
+    "MET-28"
+   ],
+   "obtenido": "HTTP 200; 5 apariciones",
+   "estado": "APROBADO"
+  },
+  {
+   "id": "CP-041",
+   "rf": "RF-03",
+   "cu": "CU-05",
+   "tec": "PE",
+   "obj": "Búsqueda por nombre parcial (sin distinguir mayúsculas)",
+   "pre": "—",
+   "ent": "q='cuader'",
+   "esp": "Solo BN-002",
+   "met": [
+    "MET-08",
+    "MET-28"
+   ],
+   "obtenido": "solo BN-002",
+   "estado": "APROBADO"
+  },
+  {
+   "id": "CP-042",
+   "rf": "RF-03",
+   "cu": "CU-05",
+   "tec": "PE",
+   "obj": "Búsqueda por código",
+   "pre": "—",
+   "ent": "q='bn-005'",
+   "esp": "Solo BN-005",
+   "met": [
+    "MET-08",
+    "MET-28"
+   ],
+   "obtenido": "solo BN-005",
+   "estado": "APROBADO"
+  },
+  {
+   "id": "CP-043",
+   "rf": "RF-03",
+   "cu": "CU-05",
+   "tec": "PE",
+   "obj": "Búsqueda sin resultados muestra mensaje",
+   "pre": "—",
+   "ent": "q='zzzz'",
+   "esp": "Mensaje 'No se encontraron productos'",
+   "met": [
+    "MET-08",
+    "MET-28"
+   ],
+   "obtenido": "mensaje mostrado",
+   "estado": "APROBADO"
+  },
+  {
+   "id": "CP-044",
+   "rf": "RF-08",
+   "cu": "CU-05",
+   "tec": "PE",
+   "obj": "Filtrar por categoría",
+   "pre": "BN-003 y BN-004 en 'Escritura'",
+   "ent": "categoria=2",
+   "esp": "Solo productos de Escritura",
+   "met": [
+    "MET-08",
+    "MET-28"
+   ],
+   "obtenido": "BN-003 y BN-004",
+   "estado": "APROBADO"
+  },
+  {
+   "id": "CP-045",
+   "rf": "RF-03",
+   "cu": "CU-05",
+   "tec": "PE",
+   "obj": "Filtrar por estado BAJO",
+   "pre": "BN-002 (5/5) y BN-004 (3/5) están BAJO",
+   "ent": "estado=BAJO",
+   "esp": "Solo BN-002 y BN-004",
+   "met": [
+    "MET-08",
+    "MET-28"
+   ],
+   "obtenido": "BN-002 y BN-004",
+   "estado": "APROBADO"
+  },
+  {
+   "id": "CP-046",
+   "rf": "RF-03",
+   "cu": "CU-05",
+   "tec": "PE",
+   "obj": "Filtrar por estado AGOTADO y NORMAL",
+   "pre": "—",
+   "ent": "estado=AGOTADO / estado=NORMAL",
+   "esp": "AGOTADO: BN-003; NORMAL: BN-001 y BN-005",
+   "met": [
+    "MET-08",
+    "MET-28"
+   ],
+   "obtenido": "correcto",
+   "estado": "APROBADO"
+  },
+  {
+   "id": "CP-047",
+   "rf": "RF-03",
+   "cu": "CU-05",
+   "tec": "SIS",
+   "obj": "El estado mostrado coincide con la regla de negocio",
+   "pre": "5 productos",
+   "ent": "GET /productos",
+   "esp": "BN-001 NORMAL, BN-002 BAJO, BN-003 AGOTADO, BN-004 BAJO, BN-005 NORMAL",
+   "met": [
+    "MET-08",
+    "MET-28"
+   ],
+   "obtenido": "{'BN-002': 'bajo', 'BN-005': 'normal', 'BN-004': 'bajo', 'BN-003': 'agotado', 'BN-001': 'normal'}",
+   "estado": "APROBADO"
+  },
+  {
+   "id": "CP-048",
+   "rf": "RF-03",
+   "cu": "CU-05",
+   "tec": "PE",
+   "obj": "Búsqueda con comodín SQL '%' no devuelve todo el inventario",
+   "pre": "—",
+   "ent": "q='%'",
+   "esp": "Sin resultados (el comodín se escapa)",
+   "met": [
+    "MET-08",
+    "MET-28"
+   ],
+   "obtenido": "comodín tratado como texto",
+   "estado": "APROBADO"
+  },
+  {
+   "id": "CP-049",
+   "rf": "RF-03",
+   "cu": "CU-05",
+   "tec": "PE",
+   "obj": "Intento de inyección SQL en la búsqueda no altera la BD",
+   "pre": "—",
+   "ent": "q=\"'; DROP TABLE productos;--\"",
+   "esp": "Sin error; la tabla sigue existiendo",
+   "met": [
+    "MET-08",
+    "MET-28"
+   ],
+   "obtenido": "HTTP 200; productos=5",
+   "estado": "APROBADO"
+  },
+  {
+   "id": "CP-050",
+   "rf": "RF-04",
+   "cu": "CU-06",
+   "tec": "VL",
+   "obj": "Clasificación con stock=-1 y mínimo=5 → RECHAZADO",
+   "pre": "Mínimo = 5",
+   "ent": "stock=-1",
+   "esp": "Entrada inválida; rechazar",
+   "met": [
+    "MET-14",
+    "MET-02"
+   ],
+   "obtenido": "estado obtenido=RECHAZADO",
+   "estado": "APROBADO"
+  },
+  {
+   "id": "CP-051",
+   "rf": "RF-04",
+   "cu": "CU-06",
+   "tec": "VL",
+   "obj": "Clasificación con stock=0 y mínimo=5 → AGOTADO",
+   "pre": "Mínimo = 5",
+   "ent": "stock=0",
+   "esp": "Estado AGOTADO",
+   "met": [
+    "MET-14",
+    "MET-02"
+   ],
+   "obtenido": "estado obtenido=AGOTADO",
+   "estado": "APROBADO"
+  },
+  {
+   "id": "CP-052",
+   "rf": "RF-04",
+   "cu": "CU-06",
+   "tec": "VL",
+   "obj": "Clasificación con stock=1 y mínimo=5 → BAJO",
+   "pre": "Mínimo = 5",
+   "ent": "stock=1",
+   "esp": "Estado BAJO",
+   "met": [
+    "MET-14",
+    "MET-02"
+   ],
+   "obtenido": "estado obtenido=BAJO",
+   "estado": "APROBADO"
+  },
+  {
+   "id": "CP-053",
+   "rf": "RF-04",
+   "cu": "CU-06",
+   "tec": "VL",
+   "obj": "Clasificación con stock=4 y mínimo=5 → BAJO",
+   "pre": "Mínimo = 5",
+   "ent": "stock=4",
+   "esp": "Estado BAJO",
+   "met": [
+    "MET-14",
+    "MET-02"
+   ],
+   "obtenido": "estado obtenido=BAJO",
+   "estado": "APROBADO"
+  },
+  {
+   "id": "CP-054",
+   "rf": "RF-04",
+   "cu": "CU-06",
+   "tec": "VL",
+   "obj": "Clasificación con stock=5 y mínimo=5 → BAJO",
+   "pre": "Mínimo = 5",
+   "ent": "stock=5",
+   "esp": "Estado BAJO",
+   "met": [
+    "MET-14",
+    "MET-02"
+   ],
+   "obtenido": "estado obtenido=BAJO",
+   "estado": "APROBADO"
+  },
+  {
+   "id": "CP-055",
+   "rf": "RF-04",
+   "cu": "CU-06",
+   "tec": "VL",
+   "obj": "Clasificación con stock=6 y mínimo=5 → NORMAL",
+   "pre": "Mínimo = 5",
+   "ent": "stock=6",
+   "esp": "Estado NORMAL",
+   "met": [
+    "MET-14",
+    "MET-02"
+   ],
+   "obtenido": "estado obtenido=NORMAL",
+   "estado": "APROBADO"
+  },
+  {
+   "id": "CP-056",
+   "rf": "RF-04",
+   "cu": "CU-06",
+   "tec": "VL",
+   "obj": "Con mínimo=0: stock 0 es AGOTADO y stock 1 es NORMAL",
+   "pre": "—",
+   "ent": "stock=0/min=0 y stock=1/min=0",
+   "esp": "AGOTADO y NORMAL",
+   "met": [
+    "MET-14",
+    "MET-02"
+   ],
+   "obtenido": "AGOTADO, NORMAL",
+   "estado": "APROBADO"
+  },
+  {
+   "id": "CP-057",
+   "rf": "RF-04",
+   "cu": "CU-06",
+   "tec": "PE",
+   "obj": "La pantalla de alertas lista solo AGOTADO y BAJO, AGOTADO primero",
+   "pre": "5 productos",
+   "ent": "GET /alertas",
+   "esp": "BN-003, luego BN-004 y BN-002; sin BN-001/BN-005",
+   "met": [
+    "MET-14",
+    "MET-02"
+   ],
+   "obtenido": "orden=['BN-003', 'BN-004', 'BN-002']",
+   "estado": "APROBADO"
+  },
+  {
+   "id": "CP-058",
+   "rf": "RF-04",
+   "cu": "CU-06",
+   "tec": "SIS",
+   "obj": "Una salida que lleva el stock al mínimo genera la alerta",
+   "pre": "BN-001 stock 10, mín 5",
+   "ent": "SALIDA 5",
+   "esp": "BN-001 aparece en alertas como BAJO",
+   "met": [
+    "MET-14",
+    "MET-02"
+   ],
+   "obtenido": "BN-001 en alertas",
+   "estado": "APROBADO"
+  },
+  {
+   "id": "CP-059",
+   "rf": "RF-04",
+   "cu": "CU-06",
+   "tec": "SIS",
+   "obj": "Una entrada que supera el mínimo retira la alerta",
+   "pre": "BN-002 stock 5, mín 5",
+   "ent": "ENTRADA 1",
+   "esp": "BN-002 ya no aparece en alertas",
+   "met": [
+    "MET-14",
+    "MET-02"
+   ],
+   "obtenido": "BN-002 retirado",
+   "estado": "APROBADO"
+  },
+  {
+   "id": "CP-060",
+   "rf": "RF-04",
+   "cu": "CU-06",
+   "tec": "TD",
+   "obj": "Tabla de decisión de estado R1: stock=0 → AGOTADO con alerta",
+   "pre": "—",
+   "ent": "C1 stock=0: S",
+   "esp": "AGOTADO, alerta",
+   "met": [
+    "MET-14",
+    "MET-02"
+   ],
+   "obtenido": "alerta AGOTADO",
+   "estado": "APROBADO"
+  },
+  {
+   "id": "CP-061",
+   "rf": "RF-04",
+   "cu": "CU-06",
+   "tec": "TD",
+   "obj": "Tabla de decisión de estado R2: 0<stock≤mínimo → BAJO con alerta",
+   "pre": "—",
+   "ent": "C1: N, C2 stock≤mín: S",
+   "esp": "BAJO, alerta",
+   "met": [
+    "MET-14",
+    "MET-02"
+   ],
+   "obtenido": "alerta BAJO",
+   "estado": "APROBADO"
+  },
+  {
+   "id": "CP-062",
+   "rf": "RF-04",
+   "cu": "CU-06",
+   "tec": "TD",
+   "obj": "Tabla de decisión de estado R3: stock>mínimo → NORMAL sin alerta",
+   "pre": "—",
+   "ent": "C1: N, C2: N",
+   "esp": "NORMAL, sin alerta",
+   "met": [
+    "MET-14",
+    "MET-02"
+   ],
+   "obtenido": "sin alerta",
+   "estado": "APROBADO"
+  },
+  {
+   "id": "CP-063",
+   "rf": "RF-04",
+   "cu": "CU-06",
+   "tec": "SIS",
+   "obj": "Producto desactivado no genera alertas",
+   "pre": "BN-003 desactivado",
+   "ent": "POST estado=0",
+   "esp": "BN-003 desaparece de alertas",
+   "met": [
+    "MET-14",
+    "MET-02"
+   ],
+   "obtenido": "BN-003 fuera de alertas",
+   "estado": "APROBADO"
+  },
+  {
+   "id": "CP-070",
+   "rf": "RF-07",
+   "cu": "CU-07",
+   "tec": "PE",
+   "obj": "Historial muestra movimientos en orden descendente",
+   "pre": "Movimientos iniciales + 2 nuevos",
+   "ent": "ENTRADA 1 y SALIDA 1 sobre BN-001; GET /historial",
+   "esp": "Los más recientes primero",
+   "met": [
+    "MET-12",
+    "MET-31"
+   ],
+   "obtenido": "orden correcto",
+   "estado": "APROBADO"
+  },
+  {
+   "id": "CP-071",
+   "rf": "RF-07",
+   "cu": "CU-07",
+   "tec": "PE",
+   "obj": "Filtrar historial por tipo",
+   "pre": "—",
+   "ent": "tipo=SALIDA",
+   "esp": "Solo salidas",
+   "met": [
+    "MET-12",
+    "MET-31"
+   ],
+   "obtenido": "solo SALIDA",
+   "estado": "APROBADO"
+  },
+  {
+   "id": "CP-072",
+   "rf": "RF-07",
+   "cu": "CU-07",
+   "tec": "PE",
+   "obj": "Filtrar historial por producto",
+   "pre": "—",
+   "ent": "producto=BN-005",
+   "esp": "Solo movimientos de BN-005",
+   "met": [
+    "MET-12",
+    "MET-31"
+   ],
+   "obtenido": "filas del historial=['BN-005']",
+   "estado": "APROBADO"
+  },
+  {
+   "id": "CP-073",
+   "rf": "RF-07",
+   "cu": "CU-07",
+   "tec": "VL",
+   "obj": "Filtrar por rango de fechas (hoy incluido; mañana excluido)",
+   "pre": "—",
+   "ent": "desde=hoy, hasta=hoy / desde=mañana",
+   "esp": "Con hoy: movimientos; con mañana: ninguno",
+   "met": [
+    "MET-12",
+    "MET-31"
+   ],
+   "obtenido": "hoy incluye; mañana vacío",
+   "estado": "APROBADO"
+  },
+  {
+   "id": "CP-074",
+   "rf": "RF-07",
+   "cu": "CU-07",
+   "tec": "PE",
+   "obj": "Exportar historial a CSV",
+   "pre": "—",
+   "ent": "GET /historial/exportar",
+   "esp": "CSV con encabezado y filas",
+   "met": [
+    "MET-17",
+    "MET-18"
+   ],
+   "obtenido": "HTTP 200; 5 líneas",
+   "estado": "APROBADO"
+  },
+  {
+   "id": "CP-080",
+   "rf": "RF-05",
+   "cu": "CU-02",
+   "tec": "PE",
+   "obj": "Editar producto y configurar stock mínimo sin alterar el stock",
+   "pre": "BN-001 stock 10 mín 5",
+   "ent": "stock_minimo=12, nombre nuevo",
+   "esp": "Mínimo 12, stock 10 → estado BAJO",
+   "met": [
+    "MET-06",
+    "MET-24"
+   ],
+   "obtenido": "mínimo 12; stock 10",
+   "estado": "APROBADO"
+  },
+  {
+   "id": "CP-081",
+   "rf": "RF-06",
+   "cu": "CU-02",
+   "tec": "PE",
+   "obj": "Editar con código ajeno (duplicado) es rechazado",
+   "pre": "—",
+   "ent": "BN-001 con código BN-002",
+   "esp": "Rechazo",
+   "met": [
+    "MET-06"
+   ],
+   "obtenido": "Ya existe un producto con ese código.",
+   "estado": "APROBADO"
+  },
+  {
+   "id": "CP-082",
+   "rf": "RF-12",
+   "cu": "CU-02",
+   "tec": "PE",
+   "obj": "Desactivar y reactivar conserva el historial",
+   "pre": "—",
+   "ent": "POST estado=0 y luego 1",
+   "esp": "No aparece en la lista; su historial persiste; luego reaparece",
+   "met": [
+    "MET-07",
+    "MET-40"
+   ],
+   "obtenido": "historial=1",
+   "estado": "APROBADO"
+  },
+  {
+   "id": "CP-083",
+   "rf": "RF-09",
+   "cu": "CU-08",
+   "tec": "PE",
+   "obj": "Panel de indicadores coincide con la BD",
+   "pre": "5 productos",
+   "ent": "GET /",
+   "esp": "Productos activos 5; bajos 2; agotados 1",
+   "met": [
+    "MET-15",
+    "MET-29",
+    "MET-35"
+   ],
+   "obtenido": "Productos activos 5 Unidades en stock 118 Valor del inventario 643,00 Stock bajo 2 Agotados 1",
+   "estado": "APROBADO"
+  },
+  {
+   "id": "CP-084",
+   "rf": "RF-10",
+   "cu": "CU-09",
+   "tec": "PE",
+   "obj": "Exportar inventario a CSV",
+   "pre": "—",
+   "ent": "GET /reportes/inventario.csv",
+   "esp": "CSV con encabezado, estado y valor",
+   "met": [
+    "MET-16",
+    "MET-18",
+    "MET-38"
+   ],
+   "obtenido": "HTTP 200; 6 líneas",
+   "estado": "APROBADO"
+  },
+  {
+   "id": "CP-085",
+   "rf": "RF-10",
+   "cu": "CU-09",
+   "tec": "PE",
+   "obj": "Nombre de producto con '=' no se exporta como fórmula",
+   "pre": "—",
+   "ent": "Producto con nombre '=1+1'",
+   "esp": "El CSV lo neutraliza con comilla simple",
+   "met": [
+    "MET-18"
+   ],
+   "obtenido": "neutralizado",
+   "estado": "APROBADO"
+  },
+  {
+   "id": "CP-086",
+   "rf": "RF-11",
+   "cu": "CU-10",
+   "tec": "SIS",
+   "obj": "Crear respaldo y restaurar recupera el estado",
+   "pre": "BN-001 stock 10",
+   "ent": "Respaldo; SALIDA 4; restaurar",
+   "esp": "Stock vuelve a 10",
+   "met": [
+    "MET-21",
+    "MET-22",
+    "MET-44"
+   ],
+   "obtenido": "antes de restaurar=6; después=10",
+   "estado": "APROBADO"
+  },
+  {
+   "id": "CP-087",
+   "rf": "RF-11",
+   "cu": "CU-10",
+   "tec": "PE",
+   "obj": "Restaurar rechaza nombres de archivo manipulados",
+   "pre": "—",
+   "ent": "archivo='../../etc/passwd'",
+   "esp": "Mensaje de error; sin cambios",
+   "met": [
+    "MET-22"
+   ],
+   "obtenido": "rechazado",
+   "estado": "APROBADO"
+  },
+  {
+   "id": "CP-088",
+   "rf": "RF-08",
+   "cu": "CU-11",
+   "tec": "PE",
+   "obj": "Crear categoría válida y rechazar duplicada",
+   "pre": "Existe 'Papelería'",
+   "ent": "nombre='Limpieza' y 'Limpieza'",
+   "esp": "Primera creada; segunda rechazada",
+   "met": [
+    "MET-10"
+   ],
+   "obtenido": "una sola categoría",
+   "estado": "APROBADO"
+  },
+  {
+   "id": "CP-089",
+   "rf": "RF-05",
+   "cu": "CU-11",
+   "tec": "VL",
+   "obj": "Stock mínimo por defecto: 0 aceptado, -1 rechazado",
+   "pre": "—",
+   "ent": "valor=0 y valor=-1",
+   "esp": "0 se guarda; -1 se rechaza",
+   "met": [
+    "MET-19",
+    "MET-20"
+   ],
+   "obtenido": "valor tras 0=0; tras -1=0",
+   "estado": "APROBADO"
+  },
+  {
+   "id": "CP-090",
+   "rf": "RNF-03",
+   "cu": "CU-03",
+   "tec": "SIS",
+   "obj": "POST sin token CSRF es rechazado (HTTP 419)",
+   "pre": "—",
+   "ent": "POST /movimientos sin _token",
+   "esp": "HTTP 419 y sin cambios",
+   "met": [
+    "MET-39"
+   ],
+   "obtenido": "HTTP 419",
+   "estado": "APROBADO"
+  },
+  {
+   "id": "CP-091",
+   "rf": "RNF-03",
+   "cu": "CU-01",
+   "tec": "SIS",
+   "obj": "El texto con HTML se escapa al mostrarse (XSS)",
+   "pre": "—",
+   "ent": "nombre='<script>alert(1)</script>'",
+   "esp": "Se muestra escapado",
+   "met": [
+    "MET-36"
+   ],
+   "obtenido": "escapado",
+   "estado": "APROBADO"
+  },
+  {
+   "id": "CP-092",
+   "rf": "RNF-01",
+   "cu": "CU-03",
+   "tec": "SIS",
+   "obj": "Persistencia: los datos sobreviven al reinicio del servidor de aplicación",
+   "pre": "—",
+   "ent": "Entrada 7; reiniciar PHP; consultar",
+   "esp": "El stock se conserva",
+   "met": [
+    "MET-25",
+    "MET-30"
+   ],
+   "obtenido": "stock tras reinicio=17",
+   "estado": "APROBADO"
+  },
+  {
+   "id": "CP-093",
+   "rf": "RNF-01",
+   "cu": "CU-04",
+   "tec": "SIS",
+   "obj": "Integridad: la BD rechaza stock negativo aun por acceso directo",
+   "pre": "—",
+   "ent": "UPDATE productos SET stock=-1",
+   "esp": "Error de restricción CHECK",
+   "met": [
+    "MET-25"
+   ],
+   "obtenido": "ERROR:  new row for relation \"productos\" violates check constraint \"ck_productos_stock\"",
+   "estado": "APROBADO"
+  },
+  {
+   "id": "CP-094",
+   "rf": "RNF-01",
+   "cu": "CU-04",
+   "tec": "SIS",
+   "obj": "Integridad: stock del producto = último movimiento para todos los productos tras operar",
+   "pre": "—",
+   "ent": "Varios movimientos",
+   "esp": "Sin inconsistencias",
+   "met": [
+    "MET-11"
+   ],
+   "obtenido": "productos inconsistentes=0",
+   "estado": "APROBADO"
+  },
+  {
+   "id": "CP-095",
+   "rf": "RNF-02",
+   "cu": "CU-05",
+   "tec": "SIS",
+   "obj": "Tiempo de respuesta de las pantallas principales < 3 s (BD de prueba)",
+   "pre": "5 productos",
+   "ent": "GET /, /productos, /alertas, /historial, /reportes, /movimientos/nuevo",
+   "esp": "Todas < 3000 ms",
+   "met": [
+    "MET-41"
+   ],
+   "obtenido": "ms: {\"/\": 11.7, \"/productos\": 6.5, \"/alertas\": 5.8, \"/historial\": 9.5, \"/reportes\": 8.5, \"/movimientos/nuevo\": 7.0}",
+   "estado": "APROBADO"
+  },
+  {
+   "id": "CP-096",
+   "rf": "RNF-07",
+   "cu": "CU-05",
+   "tec": "SIS",
+   "obj": "Ruta inexistente responde 404 y ruta con método incorrecto 405",
+   "pre": "—",
+   "ent": "GET /nada; GET /movimientos",
+   "esp": "404 y 405",
+   "met": [
+    "MET-41"
+   ],
+   "obtenido": "404, 405",
+   "estado": "APROBADO"
+  },
+  {
+   "id": "CP-110",
+   "rf": "RF-13",
+   "cu": "CU-14",
+   "tec": "PE",
+   "obj": "Inicio de sesión del administrador con credenciales válidas",
+   "pre": "Usuario admin activo",
+   "ent": "usuario=admin, contraseña=admin123",
+   "esp": "Redirección al panel (HTTP 303) y mensaje de bienvenida con el rol",
+   "met": [
+    "MET-45",
+    "MET-51",
+    "MET-55"
+   ],
+   "obtenido": "HTTP 303; Location=/; panel con bienvenida=True",
+   "estado": "APROBADO"
+  },
+  {
+   "id": "CP-111",
+   "rf": "RF-13",
+   "cu": "CU-14",
+   "tec": "PE",
+   "obj": "Inicio de sesión del encargado con credenciales válidas",
+   "pre": "Usuario encargado activo",
+   "ent": "usuario=encargado, contraseña=encargado123",
+   "esp": "Redirección al panel y rol Encargado de almacén visible",
+   "met": [
+    "MET-45",
+    "MET-51",
+    "MET-55"
+   ],
+   "obtenido": "HTTP 303; rol visible=True",
+   "estado": "APROBADO"
+  },
+  {
+   "id": "CP-112",
+   "rf": "RF-13",
+   "cu": "CU-14",
+   "tec": "PE",
+   "obj": "Contraseña incorrecta es rechazada",
+   "pre": "Usuario admin activo",
+   "ent": "usuario=admin, contraseña=mala",
+   "esp": "HTTP 401, mensaje de error y sin sesión iniciada",
+   "met": [
+    "MET-45",
+    "MET-51",
+    "MET-55"
+   ],
+   "obtenido": "HTTP 401; /productos sin sesión → HTTP 303",
+   "estado": "APROBADO"
+  },
+  {
+   "id": "CP-113",
+   "rf": "RF-13",
+   "cu": "CU-14",
+   "tec": "PE",
+   "obj": "Usuario inexistente recibe el mismo mensaje (no revela si la cuenta existe)",
+   "pre": "—",
+   "ent": "usuario=fantasma",
+   "esp": "HTTP 401 con el mismo mensaje que una contraseña errónea",
+   "met": [
+    "MET-45",
+    "MET-51",
+    "MET-55"
+   ],
+   "obtenido": "HTTP 401; mensaje igual al de clave errónea=True",
+   "estado": "APROBADO"
+  },
+  {
+   "id": "CP-114",
+   "rf": "RF-13",
+   "cu": "CU-14",
+   "tec": "VL",
+   "obj": "Credenciales vacías son rechazadas",
+   "pre": "—",
+   "ent": "usuario='', contraseña=''",
+   "esp": "HTTP 401 y sin sesión",
+   "met": [
+    "MET-45",
+    "MET-51",
+    "MET-55"
+   ],
+   "obtenido": "HTTP 401",
+   "estado": "APROBADO"
+  },
+  {
+   "id": "CP-115",
+   "rf": "RF-13",
+   "cu": "CU-14",
+   "tec": "PE",
+   "obj": "Cuenta desactivada no puede iniciar sesión",
+   "pre": "Usuario 'inactivo' con activo=false",
+   "ent": "usuario=inactivo, contraseña correcta",
+   "esp": "HTTP 401 y sin sesión",
+   "met": [
+    "MET-45",
+    "MET-51",
+    "MET-55"
+   ],
+   "obtenido": "HTTP 401",
+   "estado": "APROBADO"
+  },
+  {
+   "id": "CP-116",
+   "rf": "RF-13",
+   "cu": "CU-14",
+   "tec": "SIS",
+   "obj": "Sin sesión, las pantallas protegidas redirigen al inicio de sesión",
+   "pre": "Sin iniciar sesión",
+   "ent": "GET de /, /productos, /movimientos/nuevo, /historial, /configuracion, /usuarios",
+   "esp": "Todas responden HTTP 303 hacia /login",
+   "met": [
+    "MET-50"
+   ],
+   "obtenido": "/→303; /productos→303; /movimientos/nuevo→303; /historial→303; /reportes→303; /configuracion→303; /usuarios→303",
+   "estado": "APROBADO"
+  },
+  {
+   "id": "CP-117",
+   "rf": "RF-13",
+   "cu": "CU-14",
+   "tec": "SIS",
+   "obj": "Sin sesión, la API responde HTTP 401 en JSON",
+   "pre": "Sin iniciar sesión",
+   "ent": "GET /api/existencias",
+   "esp": "HTTP 401 y cuerpo con error",
+   "met": [
+    "MET-50"
+   ],
+   "obtenido": "HTTP 401; {\"error\":\"No autenticado\"}",
+   "estado": "APROBADO"
+  },
+  {
+   "id": "CP-118",
+   "rf": "RF-13",
+   "cu": "CU-14",
+   "tec": "SIS",
+   "obj": "Cerrar sesión invalida el acceso",
+   "pre": "Sesión iniciada",
+   "ent": "POST /logout",
+   "esp": "Después, /productos redirige a /login",
+   "met": [
+    "MET-52",
+    "MET-50"
+   ],
+   "obtenido": "antes HTTP 200; después HTTP 303",
+   "estado": "APROBADO"
+  },
+  {
+   "id": "CP-119",
+   "rf": "RF-13",
+   "cu": "CU-14",
+   "tec": "TD",
+   "obj": "Matriz de permisos del Encargado: funciones de almacén sí; configuración y usuarios no",
+   "pre": "Sesión de encargado",
+   "ent": "GET de 8 pantallas permitidas y 3 de administración",
+   "esp": "Permitidas HTTP 200; administración HTTP 403",
+   "met": [
+    "MET-50"
+   ],
+   "obtenido": "permitidas=[200]; administración={'/configuracion': 403, '/usuarios': 403, '/usuarios/nuevo': 403}",
+   "estado": "APROBADO"
+  },
+  {
+   "id": "CP-120",
+   "rf": "RF-13",
+   "cu": "CU-14",
+   "tec": "TD",
+   "obj": "Matriz de permisos del Administrador: acceso a todas las pantallas",
+   "pre": "Sesión de administrador",
+   "ent": "GET de las 11 pantallas",
+   "esp": "Todas HTTP 200",
+   "met": [
+    "MET-50"
+   ],
+   "obtenido": "códigos=[200] (11 pantallas)",
+   "estado": "APROBADO"
+  },
+  {
+   "id": "CP-121",
+   "rf": "RF-13",
+   "cu": "CU-11",
+   "tec": "SIS",
+   "obj": "El Encargado no puede crear categorías ni restaurar respaldos (HTTP 403 y sin cambios)",
+   "pre": "Sesión de encargado",
+   "ent": "POST /configuracion/categorias; POST /configuracion/restaurar",
+   "esp": "HTTP 403; sin categoría nueva",
+   "met": [
+    "MET-50"
+   ],
+   "obtenido": "HTTP 403 y 403",
+   "estado": "APROBADO"
+  },
+  {
+   "id": "CP-122",
+   "rf": "RF-14",
+   "cu": "CU-15",
+   "tec": "SIS",
+   "obj": "El Encargado no puede crear ni modificar usuarios (HTTP 403 y sin cambios)",
+   "pre": "Sesión de encargado",
+   "ent": "POST /usuarios; POST /usuarios/1/estado",
+   "esp": "HTTP 403; sin usuario nuevo; admin sigue activo",
+   "met": [
+    "MET-50"
+   ],
+   "obtenido": "HTTP 403 y 403",
+   "estado": "APROBADO"
+  },
+  {
+   "id": "CP-123",
+   "rf": "RF-13",
+   "cu": "CU-04",
+   "tec": "PE",
+   "obj": "El Encargado registra producto y salida; el historial identifica al usuario",
+   "pre": "Sesión de encargado",
+   "ent": "Registrar AUD-1 (stock 6) y salida de 2",
+   "esp": "Movimientos con usuario=encargado visibles en el historial",
+   "met": [
+    "MET-05",
+    "MET-11",
+    "MET-30"
+   ],
+   "obtenido": "stock=4; usuarios en BD=encargado,encargado",
+   "estado": "APROBADO"
+  },
+  {
+   "id": "CP-124",
+   "rf": "RF-14",
+   "cu": "CU-15",
+   "tec": "PE",
+   "obj": "El Administrador crea un usuario válido y este puede iniciar sesión",
+   "pre": "Sesión de administrador",
+   "ent": "usuario=maria, nombre='María Pérez', rol=ENCARGADO, contraseña=clave123",
+   "esp": "Usuario en la lista; inicia sesión con su rol",
+   "met": [
+    "MET-46",
+    "MET-47",
+    "MET-48",
+    "MET-53"
+   ],
+   "obtenido": "usuarios 3→4; login HTTP 303",
+   "estado": "APROBADO"
+  },
+  {
+   "id": "CP-125",
+   "rf": "RF-14",
+   "cu": "CU-15",
+   "tec": "PE",
+   "obj": "Se rechazan usuario duplicado, contraseña corta, confirmación distinta y rol inválido",
+   "pre": "Sesión de administrador",
+   "ent": "4 formularios inválidos",
+   "esp": "Sin usuarios nuevos; mensajes de error",
+   "met": [
+    "MET-46",
+    "MET-47",
+    "MET-48",
+    "MET-53"
+   ],
+   "obtenido": "HTTP [200, 200, 200, 200]; usuarios=3",
+   "estado": "APROBADO"
+  },
+  {
+   "id": "CP-126",
+   "rf": "RF-14",
+   "cu": "CU-15",
+   "tec": "PE",
+   "obj": "El Administrador cambia el rol de un usuario y el permiso cambia",
+   "pre": "Sesión de administrador; encargado con sesión",
+   "ent": "POST /usuarios/{encargado} rol=ADMINISTRADOR",
+   "esp": "El encargado accede a /usuarios (antes 403)",
+   "met": [
+    "MET-46",
+    "MET-47",
+    "MET-48",
+    "MET-53"
+   ],
+   "obtenido": "antes HTTP 403; después HTTP 200",
+   "estado": "APROBADO"
+  },
+  {
+   "id": "CP-127",
+   "rf": "RF-14",
+   "cu": "CU-15",
+   "tec": "SIS",
+   "obj": "Desactivar un usuario invalida su sesión abierta",
+   "pre": "Encargado con sesión activa",
+   "ent": "POST /usuarios/{encargado}/estado activo=0",
+   "esp": "La siguiente solicitud del encargado redirige a /login",
+   "met": [
+    "MET-46",
+    "MET-47",
+    "MET-48",
+    "MET-53"
+   ],
+   "obtenido": "antes HTTP 200; después HTTP 303 → /login",
+   "estado": "APROBADO"
+  },
+  {
+   "id": "CP-128",
+   "rf": "RF-14",
+   "cu": "CU-15",
+   "tec": "SIS",
+   "obj": "El administrador no puede desactivarse ni quitarse el rol a sí mismo",
+   "pre": "Sesión de administrador",
+   "ent": "POST /usuarios/{admin}/estado activo=0; editar rol=ENCARGADO",
+   "esp": "Rechazado con mensaje; admin sigue activo y administrador",
+   "met": [
+    "MET-46",
+    "MET-47",
+    "MET-48",
+    "MET-53"
+   ],
+   "obtenido": "cuenta conservada",
+   "estado": "APROBADO"
+  },
+  {
+   "id": "CP-129",
+   "rf": "RF-13",
+   "cu": "CU-16",
+   "tec": "PE",
+   "obj": "Cambio de contraseña propia: exige la actual y permite ingresar con la nueva",
+   "pre": "Sesión de encargado",
+   "ent": "actual=mala (rechazo); actual=encargado123, nueva=nueva456",
+   "esp": "Primero rechazado; después login con nueva OK y con la anterior falla",
+   "met": [
+    "MET-49"
+   ],
+   "obtenido": "rechazo actual errónea=True; login anterior HTTP 401; nueva HTTP 303",
+   "estado": "APROBADO"
+  },
+  {
+   "id": "CP-130",
+   "rf": "RNF-03",
+   "cu": "CU-14",
+   "tec": "SIS",
+   "obj": "POST /login sin token CSRF es rechazado (HTTP 419)",
+   "pre": "—",
+   "ent": "POST /login sin _token",
+   "esp": "HTTP 419",
+   "met": [
+    "MET-39"
+   ],
+   "obtenido": "HTTP 419",
+   "estado": "APROBADO"
+  },
+  {
+   "id": "CP-131",
+   "rf": "RF-13",
+   "cu": "CU-14",
+   "tec": "SIS",
+   "obj": "El menú muestra Usuarios y Configuración solo al Administrador",
+   "pre": "Sesiones de ambos roles",
+   "ent": "GET / con cada rol",
+   "esp": "Administrador ve ambos enlaces; encargado ninguno",
+   "met": [
+    "MET-50"
+   ],
+   "obtenido": "admin=(True, True); encargado=(False, False)",
+   "estado": "APROBADO"
+  },
+  {
+   "id": "CP-132",
+   "rf": "RNF-01",
+   "cu": "CU-10",
+   "tec": "SIS",
+   "obj": "El respaldo incluye a los usuarios y la restauración los recupera",
+   "pre": "Sesión de administrador",
+   "ent": "Respaldo; crear usuario 'temporal'; restaurar",
+   "esp": "'temporal' desaparece; admin y encargado siguen pudiendo ingresar",
+   "met": [
+    "MET-21",
+    "MET-22"
+   ],
+   "obtenido": "usuarios antes=4; después=3; login encargado HTTP 303",
+   "estado": "APROBADO"
+  },
+  {
+   "id": "CP-133",
+   "rf": "RNF-03",
+   "cu": "CU-14",
+   "tec": "SIS",
+   "obj": "Al iniciar sesión se renueva el identificador de sesión (previene fijación de sesión)",
+   "pre": "—",
+   "ent": "Cookie antes y después del login",
+   "esp": "El identificador cambia",
+   "met": [
+    "MET-55"
+   ],
+   "obtenido": "identificador renovado",
+   "estado": "APROBADO"
+  },
+  {
+   "id": "CP-134",
+   "rf": "RNF-03",
+   "cu": "CU-15",
+   "tec": "SIS",
+   "obj": "La contraseña no se guarda en texto plano",
+   "pre": "Usuarios creados",
+   "ent": "SELECT clave_hash FROM usuarios",
+   "esp": "Hash bcrypt distinto de la contraseña",
+   "met": [
+    "MET-46"
+   ],
+   "obtenido": "hash=$2y$10$… (60 caracteres)",
+   "estado": "APROBADO"
+  }
+ ]
+}

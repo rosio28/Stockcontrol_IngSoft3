@@ -1,0 +1,33 @@
+﻿# Configuración y credenciales
+.env
+.env.*
+!.env.example
+config.local.php
+secrets/
+
+# Dependencias
+vendor/
+node_modules/
+
+# Archivos temporales
+*.log
+*.tmp
+*.cache
+.DS_Store
+Thumbs.db
+
+# Bases de datos locales
+*.db
+*.sqlite
+*.sqlite3
+
+# Copias de seguridad
+*.bak
+*.old
+
+# Archivos de IDE
+.vscode/
+.idea/
+
+# Sistema operativo
+desktop.ini

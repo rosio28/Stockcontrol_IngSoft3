@@ -1,0 +1,687 @@
+{
+ "M1": {
+  "nombre": "Actualización de stock",
+  "clase": "ActualizacionStock.actualizarStock(int stockActual, String tipo, int cantidad)",
+  "caminos": [
+   [
+    "CP1-1",
+    [
+     1,
+     2,
+     15
+    ],
+    "stockActual < 0"
+   ],
+   [
+    "CP1-2",
+    [
+     1,
+     3,
+     4,
+     15
+    ],
+    "stockActual ≥ 0 ∧ cantidad ≤ 0"
+   ],
+   [
+    "CP1-3",
+    [
+     1,
+     3,
+     5,
+     6,
+     7,
+     15
+    ],
+    "ENTRADA ∧ cantidad > MAX − stock"
+   ],
+   [
+    "CP1-4",
+    [
+     1,
+     3,
+     5,
+     6,
+     8,
+     14,
+     15
+    ],
+    "ENTRADA válida"
+   ],
+   [
+    "CP1-5",
+    [
+     1,
+     3,
+     5,
+     9,
+     10,
+     11,
+     15
+    ],
+    "SALIDA ∧ cantidad > stock"
+   ],
+   [
+    "CP1-6",
+    [
+     1,
+     3,
+     5,
+     9,
+     10,
+     12,
+     14,
+     15
+    ],
+    "SALIDA válida"
+   ],
+   [
+    "CP1-7",
+    [
+     1,
+     3,
+     5,
+     9,
+     13,
+     15
+    ],
+    "tipo distinto de ENTRADA y SALIDA"
+   ]
+  ],
+  "datos": {
+   "CP1-1": "(-1, ENTRADA, 5)",
+   "CP1-2": "(10, ENTRADA, 0)",
+   "CP1-3": "(10000000, ENTRADA, 1)",
+   "CP1-4": "(10, ENTRADA, 5)",
+   "CP1-5": "(10, SALIDA, 11)",
+   "CP1-6": "(10, SALIDA, 4)",
+   "CP1-7": "(10, AJUSTE, 1)"
+  },
+  "esperado": {
+   "CP1-1": "ERROR STOCK_ACTUAL_INVALIDO",
+   "CP1-2": "ERROR CANTIDAD_INVALIDA",
+   "CP1-3": "ERROR STOCK_EXCEDIDO",
+   "CP1-4": "OK nuevoStock=15",
+   "CP1-5": "ERROR STOCK_INSUFICIENTE",
+   "CP1-6": "OK nuevoStock=6",
+   "CP1-7": "ERROR TIPO_INVALIDO"
+  },
+  "nodos": {
+   "1": [
+    "if (stockActual < 0)",
+    "decision",
+    "D1"
+   ],
+   "2": [
+    "return error(STOCK_ACTUAL_INVALIDO)",
+    "proceso",
+    ""
+   ],
+   "3": [
+    "if (cantidad <= 0)",
+    "decision",
+    "D2"
+   ],
+   "4": [
+    "return error(CANTIDAD_INVALIDA)",
+    "proceso",
+    ""
+   ],
+   "5": [
+    "if (TIPO_ENTRADA.equals(tipo))",
+    "decision",
+    "D3"
+   ],
+   "6": [
+    "if (cantidad > STOCK_MAXIMO - stockActual)",
+    "decision",
+    "D4"
+   ],
+   "7": [
+    "return error(STOCK_EXCEDIDO)",
+    "proceso",
+    ""
+   ],
+   "8": [
+    "nuevoStock = stockActual + cantidad",
+    "proceso",
+    ""
+   ],
+   "9": [
+    "else if (TIPO_SALIDA.equals(tipo))",
+    "decision",
+    "D5"
+   ],
+   "10": [
+    "if (cantidad > stockActual)",
+    "decision",
+    "D6"
+   ],
+   "11": [
+    "return error(STOCK_INSUFICIENTE)",
+    "proceso",
+    ""
+   ],
+   "12": [
+    "nuevoStock = stockActual - cantidad",
+    "proceso",
+    ""
+   ],
+   "13": [
+    "return error(TIPO_INVALIDO)",
+    "proceso",
+    ""
+   ],
+   "14": [
+    "return ok(nuevoStock)",
+    "proceso",
+    ""
+   ],
+   "15": [
+    "Fin",
+    "fin",
+    ""
+   ]
+  },
+  "aristas": [
+   [
+    1,
+    2,
+    "V"
+   ],
+   [
+    1,
+    3,
+    "F"
+   ],
+   [
+    2,
+    15,
+    ""
+   ],
+   [
+    3,
+    4,
+    "V"
+   ],
+   [
+    3,
+    5,
+    "F"
+   ],
+   [
+    4,
+    15,
+    ""
+   ],
+   [
+    5,
+    6,
+    "V"
+   ],
+   [
+    5,
+    9,
+    "F"
+   ],
+   [
+    6,
+    7,
+    "V"
+   ],
+   [
+    6,
+    8,
+    "F"
+   ],
+   [
+    7,
+    15,
+    ""
+   ],
+   [
+    8,
+    14,
+    ""
+   ],
+   [
+    9,
+    10,
+    "V"
+   ],
+   [
+    9,
+    13,
+    "F"
+   ],
+   [
+    10,
+    11,
+    "V"
+   ],
+   [
+    10,
+    12,
+    "F"
+   ],
+   [
+    11,
+    15,
+    ""
+   ],
+   [
+    12,
+    14,
+    ""
+   ],
+   [
+    13,
+    15,
+    ""
+   ],
+   [
+    14,
+    15,
+    ""
+   ]
+  ],
+  "N": 15,
+  "E": 20,
+  "D": 6,
+  "V_regiones": 5,
+  "V_aristas_nodos": 7,
+  "V_decisiones": 7,
+  "caras": [
+   [
+    1,
+    2,
+    15,
+    7,
+    6,
+    5,
+    3,
+    4,
+    15,
+    2,
+    1,
+    3,
+    5,
+    9,
+    13,
+    15,
+    4,
+    3
+   ],
+   [
+    5,
+    6,
+    8,
+    14,
+    12,
+    10,
+    9
+   ],
+   [
+    6,
+    7,
+    15,
+    14,
+    8
+   ],
+   [
+    9,
+    10,
+    11,
+    15,
+    13
+   ],
+   [
+    11,
+    10,
+    12,
+    14,
+    15
+   ]
+  ],
+  "pos_dot": {
+   "1": [
+    1.1528,
+    8.6111
+   ],
+   "2": [
+    0.25,
+    5.0278
+   ],
+   "3": [
+    2.0694,
+    7.4167
+   ],
+   "4": [
+    2.2917,
+    1.4444
+   ],
+   "5": [
+    5.4028,
+    6.2222
+   ],
+   "6": [
+    5.4028,
+    3.8333
+   ],
+   "7": [
+    4.0,
+    1.4444
+   ],
+   "8": [
+    5.5,
+    2.6389
+   ],
+   "9": [
+    7.6528,
+    5.0278
+   ],
+   "10": [
+    7.6528,
+    3.8333
+   ],
+   "11": [
+    8.3056,
+    2.6389
+   ],
+   "12": [
+    6.9028,
+    2.6389
+   ],
+   "13": [
+    9.6111,
+    1.4444
+   ],
+   "14": [
+    5.5,
+    1.4444
+   ],
+   "15": [
+    4.75,
+    0.25
+   ]
+  }
+ },
+ "M2": {
+  "nombre": "Verificación de stock mínimo",
+  "clase": "VerificacionStockMinimo.verificar(int stock, int stockMinimo)",
+  "caminos": [
+   [
+    "CP2-1",
+    [
+     1,
+     2,
+     10
+    ],
+    "stock < 0"
+   ],
+   [
+    "CP2-2",
+    [
+     1,
+     3,
+     4,
+     10
+    ],
+    "stock ≥ 0 ∧ stockMinimo < 0"
+   ],
+   [
+    "CP2-3",
+    [
+     1,
+     3,
+     5,
+     6,
+     10
+    ],
+    "stock = 0"
+   ],
+   [
+    "CP2-4",
+    [
+     1,
+     3,
+     5,
+     7,
+     8,
+     10
+    ],
+    "0 < stock ≤ stockMinimo"
+   ],
+   [
+    "CP2-5",
+    [
+     1,
+     3,
+     5,
+     7,
+     9,
+     10
+    ],
+    "stock > stockMinimo"
+   ]
+  ],
+  "datos": {
+   "CP2-1": "(-1, 5)",
+   "CP2-2": "(3, -1)",
+   "CP2-3": "(0, 5)",
+   "CP2-4": "(1, 5)",
+   "CP2-5": "(6, 5)"
+  },
+  "esperado": {
+   "CP2-1": "ERROR STOCK_INVALIDO",
+   "CP2-2": "ERROR MINIMO_INVALIDO",
+   "CP2-3": "AGOTADO",
+   "CP2-4": "BAJO",
+   "CP2-5": "NORMAL"
+  },
+  "nodos": {
+   "1": [
+    "if (stock < 0)",
+    "decision",
+    "D1"
+   ],
+   "2": [
+    "return error(STOCK_INVALIDO)",
+    "proceso",
+    ""
+   ],
+   "3": [
+    "if (stockMinimo < 0)",
+    "decision",
+    "D2"
+   ],
+   "4": [
+    "return error(MINIMO_INVALIDO)",
+    "proceso",
+    ""
+   ],
+   "5": [
+    "if (stock == 0)",
+    "decision",
+    "D3"
+   ],
+   "6": [
+    "return AGOTADO",
+    "proceso",
+    ""
+   ],
+   "7": [
+    "if (stock <= stockMinimo)",
+    "decision",
+    "D4"
+   ],
+   "8": [
+    "return BAJO",
+    "proceso",
+    ""
+   ],
+   "9": [
+    "return NORMAL",
+    "proceso",
+    ""
+   ],
+   "10": [
+    "Fin",
+    "fin",
+    ""
+   ]
+  },
+  "aristas": [
+   [
+    1,
+    2,
+    "V"
+   ],
+   [
+    1,
+    3,
+    "F"
+   ],
+   [
+    2,
+    10,
+    ""
+   ],
+   [
+    3,
+    4,
+    "V"
+   ],
+   [
+    3,
+    5,
+    "F"
+   ],
+   [
+    4,
+    10,
+    ""
+   ],
+   [
+    5,
+    6,
+    "V"
+   ],
+   [
+    5,
+    7,
+    "F"
+   ],
+   [
+    6,
+    10,
+    ""
+   ],
+   [
+    7,
+    8,
+    "V"
+   ],
+   [
+    7,
+    9,
+    "F"
+   ],
+   [
+    8,
+    10,
+    ""
+   ],
+   [
+    9,
+    10,
+    ""
+   ]
+  ],
+  "N": 10,
+  "E": 13,
+  "D": 4,
+  "V_regiones": 5,
+  "V_aristas_nodos": 5,
+  "V_decisiones": 5,
+  "caras": [
+   [
+    1,
+    2,
+    10,
+    4,
+    3
+   ],
+   [
+    2,
+    1,
+    3,
+    5,
+    7,
+    9,
+    10
+   ],
+   [
+    3,
+    4,
+    10,
+    6,
+    5
+   ],
+   [
+    5,
+    6,
+    10,
+    8,
+    7
+   ],
+   [
+    7,
+    8,
+    10,
+    9
+   ]
+  ],
+  "pos_dot": {
+   "1": [
+    0.94444,
+    6.2222
+   ],
+   "2": [
+    0.25,
+    5.0278
+   ],
+   "3": [
+    1.8611,
+    5.0278
+   ],
+   "4": [
+    1.8611,
+    3.8333
+   ],
+   "5": [
+    3.6806,
+    3.8333
+   ],
+   "6": [
+    3.6806,
+    2.6389
+   ],
+   "7": [
+    5.2917,
+    2.6389
+   ],
+   "8": [
+    5.2917,
+    1.4444
+   ],
+   "9": [
+    6.6944,
+    1.4444
+   ],
+   "10": [
+    3.6806,
+    0.25
+   ]
+  }
+ }
+}
